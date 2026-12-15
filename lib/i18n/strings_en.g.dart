@@ -542,6 +542,12 @@ class TranslationsSettingsEn {
 	/// en: 'Display unwatched episode count on shows and seasons'
 	String get showUnwatchedCountDescription => 'Display unwatched episode count on shows and seasons';
 
+	/// en: 'Show Ratings'
+	String get showRatings => 'Show Ratings';
+
+	/// en: 'Display critic, audience and user ratings'
+	String get showRatingsDescription => 'Display critic, audience and user ratings';
+
 	/// en: 'Player Backend'
 	String get playerBackend => 'Player Backend';
 
@@ -3125,6 +3131,8 @@ extension on Translations {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidebar stays expanded and content area adjusts to fit',
 			'settings.showUnwatchedCount' => 'Show Unwatched Count',
 			'settings.showUnwatchedCountDescription' => 'Display unwatched episode count on shows and seasons',
+			'settings.showRatings' => 'Show Ratings',
+			'settings.showRatingsDescription' => 'Display critic, audience and user ratings',
 			'settings.playerBackend' => 'Player Backend',
 			'settings.exoPlayer' => 'ExoPlayer (Recommended)',
 			'settings.exoPlayerDescription' => 'Android native player with better hardware support',
@@ -3498,10 +3506,10 @@ extension on Translations {
 			'libraries.emptyTrash' => 'Empty Trash',
 			'libraries.emptyingTrash' => ({required Object title}) => 'Emptying trash for "${title}"...',
 			'libraries.trashEmptied' => ({required Object title}) => 'Trash emptied for "${title}"',
-			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Failed to empty trash: ${error}',
-			'libraries.analyzing' => ({required Object title}) => 'Analyzing "${title}"...',
 			_ => null,
 		} ?? switch (path) {
+			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Failed to empty trash: ${error}',
+			'libraries.analyzing' => ({required Object title}) => 'Analyzing "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analysis started for "${title}"',
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Failed to analyze library: ${error}',
 			'libraries.noLibrariesFound' => 'No libraries found',

@@ -1837,6 +1837,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> with WatchStateAw
     final isShow = metadata.isShow;
     final isMobile = PlatformDetector.isMobile(context);
     final isTv = PlatformDetector.isTV();
+    final showRatings = context.watch<SettingsProvider>().showRatings;
 
     KeyEventResult handleBack(FocusNode _, KeyEvent event) =>
         handleBackOrLeftKeyNavigation(context, event, result: _watchStateChanged);
@@ -2074,7 +2075,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen> with WatchStateAw
                                       _buildMetadataChip(
                                         '${metadata.effectiveUnwatchedCount!} ${t.accessibility.mediaCardUnwatched}',
                                       ),
-                                    ..._buildRatingChips(metadata),
+                                    if (showRatings) ..._buildRatingChips(metadata),
                                   ],
                                 ),
                                 const SizedBox(height: 16),
@@ -2560,6 +2561,7 @@ class _SeasonCardState extends State<_SeasonCard> {
 
   @override
   Widget build(BuildContext context) {
+    final showRatings = context.watch<SettingsProvider>().showRatings;
     return FocusableWrapper(
       enableLongPress: true,
       onSelect: widget.onTap,
@@ -2603,7 +2605,7 @@ class _SeasonCardState extends State<_SeasonCard> {
                               t.discover.episodeCount(count: widget.season.leafCount.toString()),
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                             ),
-                          if (widget.season.userRating != null && widget.season.userRating! > 0) ...[
+                          if (showRatings && widget.season.userRating != null && widget.season.userRating! > 0) ...[
                             const SizedBox(height: 4),
                             Row(
                               mainAxisSize: MainAxisSize.min,

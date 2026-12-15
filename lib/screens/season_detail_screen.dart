@@ -405,7 +405,7 @@ class _EpisodeCardState extends State<_EpisodeCard> {
     _contextMenuKey.currentState?.showContextMenu(context);
   }
 
-  Widget _buildEpisodeMetaRow(BuildContext context) {
+  Widget _buildEpisodeMetaRow(BuildContext context, {required bool showRatings}) {
     final mutedStyle = Theme.of(context).textTheme.bodySmall?.copyWith(color: tokens(context).textMuted, fontSize: 12);
     final dot = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -419,7 +419,7 @@ class _EpisodeCardState extends State<_EpisodeCard> {
           dot,
           Text(formatFullDate(widget.episode.originallyAvailableAt!), style: mutedStyle),
         ],
-        if (widget.episode.userRating != null && widget.episode.userRating! > 0) ...[
+        if (showRatings && widget.episode.userRating != null && widget.episode.userRating! > 0) ...[
           dot,
           Padding(
             padding: const EdgeInsets.only(top: 2),
@@ -439,6 +439,7 @@ class _EpisodeCardState extends State<_EpisodeCard> {
 
   @override
   Widget build(BuildContext context) {
+    final showRatings = context.watch<SettingsProvider>().showRatings;
     // Hide progress when offline (not tracked)
     final hasProgress =
         !widget.isOffline &&
@@ -704,7 +705,7 @@ class _EpisodeCardState extends State<_EpisodeCard> {
 
                       // Metadata row (duration, watched status)
                       const SizedBox(height: 8),
-                      _buildEpisodeMetaRow(context),
+                      _buildEpisodeMetaRow(context, showRatings: showRatings),
                     ],
                   ),
                 ),

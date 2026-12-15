@@ -15,6 +15,7 @@ class SettingsProvider extends ChangeNotifier {
   bool _showJellyfinRecommendations = false;
   bool _alwaysKeepSidebarOpen = false;
   bool _showUnwatchedCount = true;
+  bool _showRatings = true;
   PerformanceProfile _imageQuality = PerformanceProfile.medium;
   PerformanceProfile _posterSize = PerformanceProfile.medium;
   bool _animationsEnabled = true;
@@ -45,6 +46,7 @@ class SettingsProvider extends ChangeNotifier {
     _showServerNameOnHubs = _settingsService!.getShowServerNameOnHubs();
     _showJellyfinRecommendations = _settingsService!.getShowJellyfinRecommendations();
     _alwaysKeepSidebarOpen = _settingsService!.getAlwaysKeepSidebarOpen();
+    _showRatings = _settingsService!.getShowRatings();
     _imageQuality = _settingsService!.getImageQuality();
     _posterSize = _settingsService!.getPosterSize();
     _animationsEnabled = _settingsService!.getAnimationsEnabled();
@@ -91,6 +93,8 @@ class SettingsProvider extends ChangeNotifier {
   bool get alwaysKeepSidebarOpen => _alwaysKeepSidebarOpen;
 
   bool get showUnwatchedCount => _showUnwatchedCount;
+
+  bool get showRatings => _showRatings;
 
   PerformanceProfile get imageQuality => _imageQuality;
 
@@ -200,6 +204,15 @@ class SettingsProvider extends ChangeNotifier {
     if (_showUnwatchedCount != value) {
       _showUnwatchedCount = value;
       await _settingsService!.setShowUnwatchedCount(value);
+      notifyListeners();
+    }
+  }
+
+  Future<void> setShowRatings(bool value) async {
+    if (!_isInitialized) await _initializeSettings();
+    if (_showRatings != value) {
+      _showRatings = value;
+      await _settingsService!.setShowRatings(value);
       notifyListeners();
     }
   }
