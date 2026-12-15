@@ -46,6 +46,7 @@ class SettingsProvider extends ChangeNotifier {
     _showServerNameOnHubs = _settingsService!.getShowServerNameOnHubs();
     _showJellyfinRecommendations = _settingsService!.getShowJellyfinRecommendations();
     _alwaysKeepSidebarOpen = _settingsService!.getAlwaysKeepSidebarOpen();
+    _showUnwatchedCount = _settingsService!.getShowUnwatchedCount();
     _showRatings = _settingsService!.getShowRatings();
     _imageQuality = _settingsService!.getImageQuality();
     _posterSize = _settingsService!.getPosterSize();
