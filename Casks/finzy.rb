@@ -1,6 +1,6 @@
 cask "finzy" do
-  version "0.4.2"
-  sha256 "c16dc2ec70b5805a91d62a07777a6d67bcb2ff63c214743932feed3d72b75606"
+  version "hide-ratings-test1"
+  sha256 "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
 
   url "https://github.com/dkmcgowan/finzy/releases/download/#{version}/finzy-macos.dmg"
   name "Finzy"
