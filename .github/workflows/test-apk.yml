@@ -1,0 +1,45 @@
+name: Test APK
+
+# Android-only steps taken from build.yml (build-android), for a sideload test build of this branch.
+on:
+  push:
+    branches:
+      - hide-ratings-apk
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set GIT_COMMIT
+        run: echo "GIT_COMMIT=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release --dart-define=GIT_COMMIT=${{ env.GIT_COMMIT }}
+
+      - name: Copy APK for upload
+        run: cp build/app/outputs/flutter-apk/app-release.apk finzy-android.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v5
+        with:
+          name: android-apk
+          path: finzy-android.apk
